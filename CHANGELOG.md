@@ -15,7 +15,6 @@
 
 ## Under the Hood
 - Adds back the `dbt_utils.unique_combination_of_columns` tests on `source_relation` and `event_id` for `hubspot__email_sends` and the eleven `hubspot__email_event_*` models. v1.11.1 removed these tests.
-- Updates the `contact_id` description in the email event models and `hubspot__email_sends` to explain which contact an event joins to.
 - Adds a `DECISIONLOG.md` that explains which contact an email event joins to.
 
 ## Contributors
