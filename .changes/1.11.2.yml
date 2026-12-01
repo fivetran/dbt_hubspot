@@ -1,4 +1,4 @@
-version: 1.10.2-a1
+version: 1.11.2
 pr_number: 234
 bug_fixes:
 - description: Fixes a failure in `int_hubspot__deals_enhanced` when a deal's `owner_id`

@@ -1,5 +1,5 @@
 ## Deals with more than one owner ID
-A HubSpot deal typically has a single primary owner, so `owner_id` usually holds one integer ID. Sometimes, though, a deal syncs with two or more owner IDs in `owner_id`, separated by a semicolon (for example, `35252170;44023296`). Before v1.10.2, this value broke the owner join in `int_hubspot__deals_enhanced` on warehouses that implicitly cast it to a number, such as Snowflake.
+A HubSpot deal typically has a single primary owner, so `owner_id` usually holds one integer ID. Sometimes, though, a deal syncs with two or more owner IDs in `owner_id`, separated by a semicolon (for example, `35252170;44023296`). Before v1.11.2, this value broke the owner join in `int_hubspot__deals_enhanced` on warehouses that implicitly cast it to a number, such as Snowflake.
 
 When a deal has more than one primary owner ID, we match it to the **first** ID in the list. That owner's fields (for example, `owner_email_address` and `owner_full_name`) appear in `hubspot__deals`.
 

@@ -1,9 +1,25 @@
-# dbt_hubspot v1.10.2-a1
+# dbt_hubspot v1.11.1
 
-[PR #234](https://github.com/fivetran/dbt_hubspot/pull/234) includes the following updates:
+[PR #237](https://github.com/fivetran/dbt_hubspot/pull/237) includes the following updates:
 
 ## Bug Fix
-- Fixes a failure in `int_hubspot__deals_enhanced` when a deal's `owner_id` holds more than one owner ID separated by a semicolon (for example, `35252170;44023296`). On warehouses such as Snowflake, the owner join tried to cast this value to a number and failed, so `hubspot__deals` and `hubspot__deal_stages` didn't build. The join now compares owner IDs as strings and matches a multi-owner deal to its first owner ID. The `owner_id` column keeps its original value. See the DECISIONLOG for details.
+- Removes the `dbt_utils.unique_combination_of_columns` tests on `source_relation` and `event_id` that v1.11.0 added to `hubspot__email_sends` and the eleven `hubspot__email_event_*` models.
+  - These tests fail when two contacts share an email address, for example a deleted contact and a live contact. When they fail, `dbt build` skips the downstream models.
+  - The models and their data are unchanged. An event sent to a shared email address still appears once per contact on that address. For details, see [issue #235](https://github.com/fivetran/dbt_hubspot/issues/235).
+  - v1.12.0 will correct the join so each event appears once, and add these tests back.
+
+# dbt_hubspot v1.11.0
+
+[PR #230](https://github.com/fivetran/dbt_hubspot/pull/230) includes the following updates:
+
+## Feature Update
+- **Breaking change**: Raises the minimum dbt version to 1.10.0.
+- Adds `dbt_utils.unique_combination_of_columns` tests to staging and end models. If a test fails, please [open an issue](https://github.com/fivetran/dbt_hubspot/issues/new/choose).
+
+## Under the Hood
+- Updates yml column documentation to match model output.
+- Renames the `macro` CTE to `macro_columns` in staging models, because `macro` is a reserved keyword in the dbt Fusion static analysis parser for DuckDB.
+- Casts the end of the date range in `int_hubspot__deal_calendar_spine` to a date so both sides of the comparison are dates. The output is unchanged.
 
 # dbt_hubspot v1.10.1
 
