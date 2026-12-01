@@ -74,5 +74,6 @@ under_the_hood:
 - description: Adds a `DECISIONLOG.md` that explains which contact an email event
     joins to.
 contributors:
-- acrahen
+- github_handle: acrahen
+  pr_number: 236
 date: '2026-12-01'
