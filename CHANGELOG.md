@@ -19,7 +19,7 @@
 - Adds a `DECISIONLOG.md` that explains which contact an email event joins to.
 
 ## Contributors
-- [@acrahen](https://github.com/acrahen) ([PR #238](https://github.com/fivetran/dbt_hubspot/pull/238))
+- [@acrahen](https://github.com/acrahen) ([PR #236](https://github.com/fivetran/dbt_hubspot/pull/236))
 
 # dbt_hubspot v1.11.1
 
