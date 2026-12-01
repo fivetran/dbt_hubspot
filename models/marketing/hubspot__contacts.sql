@@ -19,7 +19,7 @@ with contacts as (
 ), email_metrics as (
     {% set email_metrics = adjust_email_metrics('hubspot__email_sends', 'email_metrics') %}
     select
-        recipient_email_address,
+        contact_id,
         source_relation,
         {% for metric in email_metrics %}
         sum({{ metric }}) as total_{{ metric }},
@@ -40,7 +40,7 @@ with contacts as (
         {% endfor %}
     from contacts
     left join email_metrics
-        on contacts.email = email_metrics.recipient_email_address
+        on contacts.contact_id = email_metrics.contact_id
         and contacts.source_relation = email_metrics.source_relation
 
 {% set cte_ref = 'email_joined' %}
