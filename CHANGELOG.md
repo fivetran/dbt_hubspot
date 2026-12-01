@@ -1,3 +1,24 @@
+# dbt_hubspot v1.12.0
+
+[PR #236](https://github.com/fivetran/dbt_hubspot/pull/236) includes the following updates:
+
+## Schema/Data Change
+**3 total changes • 0 possible breaking changes**
+
+| Data Model(s) | Change type | Old | New | Notes |
+| ------------- | ----------- | --- | --- | ----- |
+| hubspot__email_sends<br>hubspot__email_event_bounce<br>hubspot__email_event_clicks<br>hubspot__email_event_deferred<br>hubspot__email_event_delivered<br>hubspot__email_event_dropped<br>hubspot__email_event_forward<br>hubspot__email_event_opens<br>hubspot__email_event_print<br>hubspot__email_event_sent<br>hubspot__email_event_spam_report<br>hubspot__email_event_status_change | Changed field/model | One row per event and contact. An event sent to an email address that several contacts share appears once per contact. | One row per event. The event joins to one contact on the address: a live contact before a deleted one, then the most recently created. | A live contact is chosen even if it was created after the event, for example when a contact was deleted and recreated. `contact_id` and `is_contact_deleted` describe the chosen contact. For details, see [issue #235](https://github.com/fivetran/dbt_hubspot/issues/235). |
+| hubspot__email_campaigns<br>hubspot__contacts | Changed field/model | `total_*` email metrics count an event once per contact that shares the recipient's email address. | `total_*` email metrics count each event once. Email metrics follow the live contact. | `total_*` metrics can decrease for campaigns and contacts that sent to shared addresses. A deleted contact that shares an address with a live contact no longer receives those email metrics. `total_unique_*` metrics are unchanged. |
+| hubspot__contact_lists | Changed field/model | An event counts toward every list that holds any contact on the recipient's email address. | An event counts only toward lists that hold the contact it joins to. | `total_*` and `total_unique_*` email metrics can decrease for lists that hold only the other contact on a shared address, such as a deleted contact. |
+
+## Under the Hood
+- Adds back the `dbt_utils.unique_combination_of_columns` tests on `source_relation` and `event_id` for `hubspot__email_sends` and the eleven `hubspot__email_event_*` models. v1.11.1 removed these tests.
+- Updates the `contact_id` description in the email event models and `hubspot__email_sends` to explain which contact an event joins to.
+- Adds a `DECISIONLOG.md` that explains which contact an email event joins to.
+
+## Contributors
+- [@acrahen](https://github.com/acrahen) ([PR #236](https://github.com/fivetran/dbt_hubspot/pull/236))
+
 # dbt_hubspot v1.11.1
 
 [PR #237](https://github.com/fivetran/dbt_hubspot/pull/237) includes the following updates:
