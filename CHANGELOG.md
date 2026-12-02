@@ -20,6 +20,13 @@
 ## Contributors
 - [@acrahen](https://github.com/acrahen) ([PR #236](https://github.com/fivetran/dbt_hubspot/pull/236))
 
+# dbt_hubspot v1.11.2
+
+[PR #234](https://github.com/fivetran/dbt_hubspot/pull/234) includes the following updates:
+
+## Bug Fix
+- Fixes a failure in `int_hubspot__deals_enhanced` when a deal's `owner_id` holds more than one owner ID separated by a semicolon (for example, `35252170;44023296`). On warehouses such as Snowflake, the owner join tried to cast this value to a number and failed, so `hubspot__deals` and `hubspot__deal_stages` didn't build. The join now compares owner IDs as strings and matches a multi-owner deal to its first owner ID. The `owner_id` column keeps its original value. See the DECISIONLOG for details.
+
 # dbt_hubspot v1.11.1
 
 [PR #237](https://github.com/fivetran/dbt_hubspot/pull/237) includes the following updates:
