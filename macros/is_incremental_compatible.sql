@@ -33,7 +33,3 @@
         {{ return(False) }}
     {% endif %}
 {% endmacro %}
-
-{% macro lakecompute__is_incremental_compatible() %}
-    {{ return(True) }}
-{% endmacro %}
