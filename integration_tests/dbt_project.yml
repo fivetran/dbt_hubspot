@@ -1,5 +1,5 @@
 name: 'hubspot_integration_tests'
-version: '1.12.0'
+version: '1.13.0'
 
 profile: 'integration_tests'
 config-version: 2
@@ -253,7 +253,7 @@ seeds:
       +enabled: "{{ true if target.type == 'snowflake' and not var('fivetran_using_source_casing', false) else false }}"
     email_event_sent_data_postgres:
       +alias: email_event_sent_data
-      +enabled: "{{ true if target.type == 'postgres' and not var('fivetran_using_source_casing', false) else false }}"
+      +enabled: "{{ true if target.type in ('postgres') and not var('fivetran_using_source_casing', false) else false }}"
     email_event_sent_data:
       +enabled: "{{ true if target.type not in ('snowflake', 'postgres') or var('fivetran_using_source_casing', false) else false }}"
     email_event_dropped_data_snowflake:
@@ -261,7 +261,7 @@ seeds:
       +enabled: "{{ true if target.type == 'snowflake' and not var('fivetran_using_source_casing', false) else false }}"
     email_event_dropped_data_postgres:
       +alias: email_event_dropped_data
-      +enabled: "{{ true if target.type == 'postgres' and not var('fivetran_using_source_casing', false) else false }}"
+      +enabled: "{{ true if target.type in ('postgres') and not var('fivetran_using_source_casing', false) else false }}"
     email_event_dropped_data:
       +enabled: "{{ true if target.type not in ('snowflake', 'postgres') or var('fivetran_using_source_casing', false) else false }}"
     email_event_data: 
