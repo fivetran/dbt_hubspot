@@ -15,6 +15,14 @@
 {% do deal_columns.append('owner_id') if var('hubspot_owner_enabled', true) %}
 {% do deal_columns.append('hubspot_team_id') if var('hubspot_team_enabled', true) %}
 {% set deal_columns = deal_columns | unique | list %}
+{#- DEAL_PROPERTY_HISTORY.name holds HubSpot property names. The deal pipeline and owner are stored as
+    'pipeline' and 'hubspot_owner_id' there, not under the DEAL table column names deal_pipeline_id and owner_id.
+    Map them onto the output columns, unless a project already tracks them through the variable. -#}
+{% set user_deal_columns = var('hubspot__deal_property_history_columns', []) | map('lower') | list %}
+{% set property_name_map = {} %}
+{% do property_name_map.update({'pipeline': 'deal_pipeline_id'}) if 'pipeline' not in user_deal_columns %}
+{% do property_name_map.update({'hubspot_owner_id': 'owner_id'}) if var('hubspot_owner_enabled', true) and 'hubspot_owner_id' not in user_deal_columns %}
+{% set history_field_names = (deal_columns + (property_name_map.keys() | list)) | unique | list %}
 {% set lookback_date = hubspot.hubspot_lookback(from_date='max(date_day)', datepart='day', interval=var('lookback_window', 3)) if is_incremental() %}
 
 with deal_history as (
@@ -22,7 +30,16 @@ with deal_history as (
     select
         source_relation,
         deal_id,
+        {% if property_name_map -%}
+        case
+            {% for property_name, column_name in property_name_map.items() -%}
+            when lower(field_name) = '{{ property_name }}' then '{{ column_name }}'
+            {% endfor -%}
+            else field_name
+        end as field_name,
+        {%- else -%}
         field_name,
+        {%- endif %}
         new_value,
         change_source,
         change_source_id,
@@ -32,7 +49,7 @@ with deal_history as (
 
     from {{ ref('hubspot__deal_history') }}
 
-    where lower(field_name) in ({{ "'" ~ deal_columns | join("', '") ~ "'" }})
+    where lower(field_name) in ({{ "'" ~ history_field_names | join("', '") ~ "'" }})
 
     {% if is_incremental() %}
     and cast(valid_from as date) >= {{ lookback_date }}
